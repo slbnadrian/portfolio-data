@@ -1,78 +1,78 @@
 {
   "assets": {
     "annual.parquet": {
-      "built_utc": "2026-11-14T15:56:16+00:00",
-      "companies": 2926,
-      "rows": 27694,
+      "built_utc": "2026-11-21T16:55:03+00:00",
+      "companies": 2877,
+      "rows": 27341,
       "status": "ok"
     },
     "closes_official.parquet": {
-      "built_utc": "2026-11-14T16:26:39+00:00",
+      "built_utc": "2026-11-21T17:24:00+00:00",
       "coverage": 0.998,
-      "last_date": "2026-11-13",
-      "rows": 91966,
+      "last_date": "2026-11-20",
+      "rows": 105129,
       "status": "ok",
-      "symbols_covered": 2670,
-      "symbols_requested": 2676
+      "symbols_covered": 2625,
+      "symbols_requested": 2631
     },
     "companies.parquet": {
-      "built_utc": "2026-11-14T15:53:05+00:00",
+      "built_utc": "2026-11-21T16:51:24+00:00",
       "coverage": 1.0,
-      "rows": 3523,
+      "rows": 3470,
       "status": "ok"
     },
     "earnings_calendar.parquet": {
-      "built_utc": "2026-11-14T16:01:09+00:00",
+      "built_utc": "2026-11-21T17:00:49+00:00",
       "days_failed": 0,
-      "rows": 681,
+      "rows": 421,
       "status": "ok",
-      "through": "2026-12-24"
+      "through": "2026-12-30"
     },
     "facts.parquet": {
-      "built_utc": "2026-11-14T15:56:16+00:00",
-      "companies": 3333,
-      "latest_filed": "2026-11-13",
-      "rows": 1895838,
+      "built_utc": "2026-11-21T16:55:03+00:00",
+      "companies": 3278,
+      "latest_filed": "2026-11-20",
+      "rows": 1871771,
       "status": "ok"
     },
     "filings.parquet": {
-      "built_utc": "2026-11-14T15:53:05+00:00",
-      "latest_filing": "2026-11-13",
-      "rows": 600386,
+      "built_utc": "2026-11-21T16:51:24+00:00",
+      "latest_filing": "2026-11-20",
+      "rows": 592855,
       "status": "ok"
     },
     "insider.parquet": {
       "backlog": 0,
-      "built_utc": "2026-11-14T16:00:09+00:00",
+      "built_utc": "2026-11-21T16:59:39+00:00",
       "failures": 0,
-      "fetched": 1841,
-      "rows": 69840,
+      "fetched": 2195,
+      "rows": 74577,
       "status": "ok"
     },
     "prices_daily.parquet": {
-      "built_utc": "2026-11-14T07:38:41+00:00",
+      "built_utc": "2026-11-21T08:20:30+00:00",
       "date_source": "session matched to official closes (2/3 check symbols)",
-      "last_date": "2026-11-12",
+      "last_date": "2026-11-19",
       "note": "last_sale is Nasdaq's last trade at fetch time and can include after-hours; use closes_official for decision prices",
-      "rows": 67763,
-      "screener_rows": 7252,
+      "rows": 86344,
+      "screener_rows": 7301,
       "status": "ok",
-      "symbols_last_date": 3755
+      "symbols_last_date": 3696
     },
     "sec_tickers.parquet": {
-      "built_utc": "2026-11-14T15:52:43+00:00",
-      "rows": 10404,
+      "built_utc": "2026-11-21T16:50:54+00:00",
+      "rows": 10399,
       "status": "ok"
     },
     "spy_daily.parquet": {
-      "built_utc": "2026-11-14T07:38:33+00:00",
-      "last_close": 754.37,
-      "last_date": "2026-11-13",
-      "rows": 2532,
+      "built_utc": "2026-11-21T08:20:17+00:00",
+      "last_close": 689.81,
+      "last_date": "2026-11-20",
+      "rows": 2537,
       "status": "ok"
     },
     "spy_dividends.parquet": {
-      "built_utc": "2026-11-14T07:38:43+00:00",
+      "built_utc": "2026-11-21T08:20:31+00:00",
       "last_amount": 1.889,
       "last_ex_date": "2026-09-18",
       "rows": 136,
@@ -80,27 +80,27 @@
       "status": "ok"
     },
     "treasury_10y.parquet": {
-      "built_utc": "2026-11-14T07:38:45+00:00",
-      "last_date": "2026-11-13",
-      "last_value_pct": 5.15,
-      "rows": 2717,
+      "built_utc": "2026-11-21T08:20:33+00:00",
+      "last_date": "2026-11-20",
+      "last_value_pct": 4.92,
+      "rows": 2722,
       "source": "home.treasury.gov daily par yield curve",
       "status": "ok"
     },
     "ttm.parquet": {
-      "built_utc": "2026-11-14T15:56:16+00:00",
-      "rows": 3333,
+      "built_utc": "2026-11-21T16:55:03+00:00",
+      "rows": 3278,
       "status": "ok",
-      "with_net_income": 2903
+      "with_net_income": 2855
     },
     "universe_match": {
-      "built_utc": "2026-11-14T15:52:44+00:00",
-      "rows": 3744,
+      "built_utc": "2026-11-21T16:50:55+00:00",
+      "rows": 3686,
       "share_matched": 0.997,
-      "snapshot_date": "2026-11-12",
+      "snapshot_date": "2026-11-19",
       "status": "ok"
     }
   },
-  "last_daily_run_utc": "2026-11-14T07:38:45+00:00",
-  "last_weekly_run_utc": "2026-11-14T16:26:39+00:00"
+  "last_daily_run_utc": "2026-11-21T08:20:33+00:00",
+  "last_weekly_run_utc": "2026-11-21T17:24:00+00:00"
 }
