@@ -19,7 +19,15 @@ def spy_prices(m: Manifest, ns) -> dt.date | None:
     old = read_parquet("spy_daily.parquet")
     today = utcnow().date()
     start = dt.date(2015, 1, 1) if old is None or old.empty else max(old["date"]) - dt.timedelta(days=45)
-    new = nasdaq.historical(ns, "spy", "etf", start, today, label="SPY")
+    source = "nasdaq"
+    try:
+        new = nasdaq.historical(ns, "spy", "etf", start, today, label="SPY")
+    except Exception as exc:  # noqa: BLE001 - Nasdaq timed out from the runners 2026-12-17 to 12-23
+        if old is None or old.empty:
+            raise
+        log(f"SPY: Nasdaq history failed ({exc}); falling back to Yahoo daily bars")
+        new = yahoo.daily(nasdaq_session(), "SPY")
+        source = "yahoo (Nasdaq failed)"
     if new.empty or not (new["close"] > 0).all():
         raise ValueError("SPY history empty or has non-positive closes")
     df = upsert(old, new, ["date"])
@@ -28,7 +36,8 @@ def spy_prices(m: Manifest, ns) -> dt.date | None:
         raise ValueError(f"SPY day-over-day move above 15% on {df.loc[moves[moves > 0.15].index, 'date'].tolist()}")
     publish([write_parquet(df, "spy_daily.parquet")])
     last = max(df["date"])
-    m.record("spy_daily.parquet", "ok", len(df), last_date=str(last), last_close=float(df["close"].iloc[-1]))
+    m.record("spy_daily.parquet", "ok", len(df), last_date=str(last), last_close=float(df["close"].iloc[-1]),
+             source=source)
     return last
 
 

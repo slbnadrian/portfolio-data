@@ -280,3 +280,23 @@ def test_form4():
     assert r["issuer_cik"] == 21344
     assert sec.raw_form4_document("xslF345X05/wk-form4_1.xml") == "wk-form4_1.xml"
     assert sec.raw_form4_document("form4.xml") == "form4.xml"
+
+
+# shape observed from GitHub's runners on 2026-12-23 (probe workflow); last bar still trading
+YAHOO_DAILY = {"chart": {"result": [{"meta": {"symbol": "SPY"},
+    "timestamp": [1797863400, 1797949800, 1798036200],
+    "indicators": {"quote": [{"open": [729.0, 730.1, 728.0], "high": [733.45, 729.05, 731.0],
+                              "low": [728.35, 724.55, 727.0], "close": [731.48, 728.70, None],
+                              "volume": [50000000, 40000000, None]}]}}], "error": None}}
+
+
+def test_yahoo_daily():
+    from pipeline import yahoo
+    from zoneinfo import ZoneInfo
+    evening = dt.datetime(2026, 12, 22, 20, 0, tzinfo=ZoneInfo("America/New_York"))
+    df = yahoo.parse_daily(YAHOO_DAILY, "SPY", now=evening)
+    assert df.date.tolist() == [dt.date(2026, 12, 21), dt.date(2026, 12, 22)]   # bar with no close dropped
+    assert df.close.tolist() == [731.48, 728.70] and df.low.tolist() == [728.35, 724.55]
+    midday = dt.datetime(2026, 12, 22, 12, 0, tzinfo=ZoneInfo("America/New_York"))
+    assert yahoo.parse_daily(YAHOO_DAILY, "SPY", now=midday).date.tolist() == [dt.date(2026, 12, 21)]
+    assert yahoo.parse_daily({"chart": {"result": None}}, "SPY").empty
